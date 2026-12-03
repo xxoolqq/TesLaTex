@@ -1,0 +1,22 @@
+[package]
+name = "phitex-desk-native"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "PhiTeX Desk's engine host: an in-process PhiTeX session and live viewer, exported to the TSX app"
+
+[dependencies]
+nsh-core = "0.7.2"
+phitex-cli = { path = "../../../PhiTeX/crates/cli" }
+phitex-live = { path = "../../../PhiTeX/crates/editor/live" }
+serde_json = "1"
+
+# 「打开」对话框：comdlg32 的 GetOpenFileNameW；「打开项目」选目录：IFileOpenDialog + FOS_PICKFOLDERS（需 COM）。
+# 版本钉死为 Cargo.lock 里已有的那份，离线可编
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "=0.61.2", features = ["Win32_Foundation", "Win32_System_Com", "Win32_UI_Controls_Dialogs", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
+
+[dev-dependencies]
+tungstenite = "=0.30.0"
+
+[workspace]

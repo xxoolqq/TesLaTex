@@ -1,0 +1,42 @@
+% PhiTeX + Native Shell 演示文档：改任意一个词，右侧只有受影响的段落会重新排版。
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage[colorlinks,linkcolor=navy,urlcolor=navy]{hyperref}
+\definecolor{navy}{HTML}{1D3E72}
+
+\title{Typesetting as You Type, inside Native Shell}
+\author{PhiTeX \textperiodcentered{} NSH}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This page is typeset by PhiTeX, an incremental \TeX{} engine written in Rust,
+served by \texttt{phitex watch} and shown in a Native Shell \texttt{WebView}.
+Change any word on the left: only the paragraph you touch is typeset again.
+\end{abstract}
+
+\section{Incremental builds}
+A conventional \TeX{} compiler reads the document from the top on every run.
+PhiTeX cuts it at every paragraph end and reruns only the pieces an edit
+reaches. The PDF is byte-identical to pdf\TeX's, from a clean build or after
+a thousand edits.
+
+\section{Mathematics}
+The Gaussian integral and the Basel problem:
+\begin{equation}
+  \int_{-\infty}^{\infty} e^{-x^2}\,dx = \sqrt{\pi},
+  \qquad
+  \sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}.
+\end{equation}
+
+\section{Try it}
+Edit the line below and watch only this paragraph rebuild:
+\begin{center}
+  \color{navy}\Large\bfseries Hello from Native Shell!
+\end{center}
+
+\end{document}

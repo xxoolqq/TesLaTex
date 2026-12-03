@@ -1,0 +1,49 @@
+{
+  "name": "TesLaTex",
+  "id": "com.example.phitex-desk",
+  "version": "0.3.0",
+  "build": 3,
+  "icon": "assets/icon.png",
+  "features": [
+    "editor"
+  ],
+  "capabilities": {
+    "application": true,
+    "windows": true,
+    "clipboard": true,
+    "process": {
+      "execute": [
+        "phitex",
+        "C:\\Windows\\System32\\cmd.exe"
+      ]
+    },
+    "fs": {
+      "read": [
+        "${dataDir}",
+        "${homeDir}",
+        "C:\\",
+        "D:\\"
+      ],
+      "write": [
+        "${dataDir}",
+        "${homeDir}",
+        "D:\\"
+      ]
+    },
+    "webview": {
+      "hosts": [
+        "127.0.0.1"
+      ]
+    },
+    "network": {
+      "hosts": [
+        "127.0.0.1"
+      ]
+    }
+  },
+  "dependencies": {
+    "phitex-desk-native": {
+      "path": "ext/phitex-desk-native"
+    }
+  }
+}

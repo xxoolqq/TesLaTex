@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "packages": [
+    {
+      "name": "phitex-desk-native",
+      "version": "0.1.0",
+      "path": "ext/phitex-desk-native",
+      "module": "phitex-desk-native"
+    }
+  ]
+}
